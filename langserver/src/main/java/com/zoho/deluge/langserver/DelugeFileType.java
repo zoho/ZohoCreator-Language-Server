@@ -1,0 +1,71 @@
+package com.zoho.deluge.langserver;
+
+enum DelugeFileType {
+
+    DSHTML,
+
+    ZML,
+    APP_CONFIG,
+    CUSTOMIZATION,
+    ROLES,
+    PROFILE,
+    TRANSLATION,
+    UI_DEVICE_CONFIG,
+    UI_DEVICE_REPORT,
+    PANEL,
+    CHART,
+    SEARCH_DS,
+    GAUGE_DS,
+    EMBED_DS,
+    FORM_DS,
+    DSP_DS,
+    WIDGETS_DS,
+    VIEWER_DS,
+    UIBLOCK_DS,
+    BOARD_DS,
+    REPORT_DS,
+
+    PAGE_DS,
+    FORM,
+    VIEW,
+    REPORT,
+    NEW_REPORT,
+    PAGE,
+    WORKFLOW,
+
+    STANDALONE_FUNCTION,
+
+    CUSTOM_SCHEDULE,
+
+    REPORT_WORKFLOW,
+
+    BLUEPRINT_WORKFLOW,
+
+    BATCH_WORKFLOW,
+
+    CONNECTION,
+
+    DATASOURCE,
+
+    CUSTOM_CONNECTOR,
+
+    CUSTOM_API,
+
+    APP_VARIABLES,
+
+    CHAT,
+
+    APPLICATION_PACKED,
+
+    DSCRIPT,
+
+    DSCRIPT_ACTION,
+
+    CONTEXTUAL_MESSAGES,
+
+    PRINT_TEMPLATE,
+    UNHANDLED_DS,
+
+    NOT_APPLICATION_FILE,
+    INVALID_FILE
+}

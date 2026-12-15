@@ -1,0 +1,985 @@
+<?xml version="1.0" ?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<xs:include schemaLocation="conf/security-xmlschema.xsd"/>
+<xs:include schemaLocation="schema-pages.xsd"/>
+	<xs:simpleType name="antisamyfilter_creator">
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="DataType">
+        <xs:restriction base="xs:string">
+           		<xs:minLength value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="DataTypeWithMinimumLength">
+        <xs:restriction base="xs:string">
+           		<xs:minLength value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="SingleDigitType">
+    	<xs:restriction base="xs:string">
+           		<xs:pattern value="[1-9]"/>
+        </xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="MultiDigitType">
+    	<xs:restriction base="xs:string">
+           		<xs:pattern value="[0-9]*"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="BooleanType">
+    	<xs:restriction base="xs:string">
+    		<xs:enumeration value="true"/>
+    		<xs:enumeration value="false"/>
+    		<xs:enumeration value=""/>
+    	</xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="BoldType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="true"/>
+			<xs:enumeration value="false"/>
+			<xs:enumeration value="600"/>
+			<xs:enumeration value="400"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ItalicType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="true"/>
+			<xs:enumeration value="false"/>
+			<xs:enumeration value="italic"/>
+			<xs:enumeration value="normal"/>
+		</xs:restriction>
+	</xs:simpleType>
+    <xs:simpleType name="thousandsSeperator">
+    	<xs:restriction base="xs:string">
+    		<xs:enumeration value="."/>
+    		<xs:enumeration value=","/>
+    		<xs:enumeration value=" "/>
+    		<xs:enumeration value=""/>
+    		<xs:enumeration value="DOT"/>
+    		<xs:enumeration value="COMMA"/>
+    		<xs:enumeration value="COMMA_IND"/>
+    		<xs:enumeration value="SPACE"/>
+    		<xs:enumeration value="QUOT"/>
+    		<xs:enumeration value="LOCALE"/>
+    		<xs:enumeration value="NONE"/>
+    	</xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="decimalSeperator">
+    	<xs:restriction base="xs:string">
+    		<xs:enumeration value="."/>
+    		<xs:enumeration value=","/>
+    		<xs:enumeration value="DOT"/>
+    		<xs:enumeration value="COMMA"/>
+    	</xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TargetType">
+    	<xs:restriction base="xs:string">
+    		<xs:enumeration value="new-window"/>
+    		<xs:enumeration value="same-window"/>
+    		<xs:enumeration value="popup"/>
+    	</xs:restriction>
+    </xs:simpleType>
+     <xs:simpleType name="RedirectionTargetType">
+    	<xs:restriction base="xs:string">
+    		<xs:enumeration value=""/>
+    		<xs:enumeration value="new window"/>
+    		<xs:enumeration value="same window"/>
+    	</xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="PixelOrPercentageType">
+    	<xs:restriction base="xs:string">
+    		<xs:pattern value="([0-9]*|(([0-9])+[.]([0-9])+))+[px|%]*"/>
+    	</xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="horizontalAlignmentType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="center"/>
+			<xs:enumeration value="left"/>
+			<xs:enumeration value="right"/>
+			<xs:enumeration value=""/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="verticalAlignmentType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="middle"/>
+			<xs:enumeration value="center"/>
+			<xs:enumeration value="top"/>
+			<xs:enumeration value="bottom"/>
+			<xs:enumeration value=""/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="bgRepeatType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="repeat"/>
+			<xs:enumeration value="repeat-y"/>
+			<xs:enumeration value="repeat-x"/>
+			<xs:enumeration value="no-repeat"/>
+			<xs:enumeration value="initial"/>
+			<xs:enumeration value="repeat repeat"/>
+			<xs:enumeration value="no-repeat no-repeat"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="bgPositionType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="fill"/>
+			<xs:enumeration value="fit"/>
+			<xs:enumeration value="tile"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="imageSrcType">
+    	<xs:restriction base="xs:string">
+           	<xs:enumeration value="gallery"/>
+			<xs:enumeration value="weburl"/>
+			<xs:enumeration value="userprofile"/>
+			<xs:enumeration value="icon"/>
+			<xs:enumeration value="field"/>
+			<xs:enumeration value="none"/>
+			<xs:enumeration value=""/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="btnShape">
+    	<xs:restriction base="xs:string">
+           	<xs:enumeration value="flat"/>
+			<xs:enumeration value="rounded"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="StyleHeightType">
+    	<xs:restriction base="xs:string">
+           	<xs:enumeration value="auto"/>
+			<xs:enumeration value="custom"/>
+        </xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="HeightAndWidthType">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="(\$\{)[0-9a-zA-Z_]*(\.get\([&quot;]?[0-9a-zA-Z]+[&quot;]?\))?(\})|([0-9]+|(([0-9])+[.]([0-9])+))+(px|%)|([0-9]+|(([0-9])+[.]([0-9])+))+|fill|auto|initial|inherit|none|()"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GaugeTargetAndMaxValueType">
+    	<xs:restriction base="xs:string">
+    		<xs:pattern value="()|([0-9]+(\.[0-9]+)?)|(\$\{)[0-9a-zA-Z_]*(\.get\([&quot;]?[0-9a-zA-Z]+[&quot;]?\))?(\})"/>
+    	</xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="IntervalType">
+    	<xs:restriction base="xs:string">
+    		<xs:pattern value="()|([0-9]+(\.[0-9]+)?)|(\$\{)[0-9a-zA-Z_]*(\.get\([&quot;]?[0-9a-zA-Z]+[&quot;]?\))?(\})"/>
+    	</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TypeOfChartType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Column"/>
+			<xs:enumeration value="Stacked Column"/>
+			<xs:enumeration value="Stacked Percentage Column"/>
+			<xs:enumeration value="Bar"/>
+			<xs:enumeration value="Stacked Bar"/>
+			<xs:enumeration value="Stacked Percentage Bar"/>
+			<xs:enumeration value="Line"/>
+			<xs:enumeration value="Pie"/>
+			<xs:enumeration value="Scatter"/>
+			<xs:enumeration value="Stacked Area"/>
+			<xs:enumeration value="Stacked Web"/>
+			<xs:enumeration value="Web"/>
+			<xs:enumeration value="Area"/>
+			<xs:enumeration value="Donut"/>
+			<xs:enumeration value="Funnel"/>
+			<xs:enumeration value="Semi Donut"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WhiteSpaceType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="normal"/>
+			<xs:enumeration value=""/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="GaugeDisplayType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="gauge-sum"/>
+			<xs:enumeration value="gauge-min"/>
+			<xs:enumeration value="gauge-max"/>
+			<xs:enumeration value="gauge-median"/>
+			<xs:enumeration value="gauge-avg"/>
+			<xs:enumeration value="gauge-count"/>
+			<xs:enumeration value="gauge-distinctCount"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ColorType">
+    	<xs:restriction base="xs:string">
+    		<xs:pattern value="(rgb|RGB|rgba|RGBA)[()0-9,.% ]*|#[a-zA-Z0-9]*|[a-zA-Z_ ]+|theme(:([0-9]|[1-9][0-9]|100))?|()|palette[1-8]+|gradientPalette[1-8]+|([0-9.]+deg(, ?#[a-fA-F0-9]{3,6} ?[0-9.]+%){1,9})"/>
+    	</xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="FillColorType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="noFill"/>
+			<xs:enumeration value="solid"/>
+			<xs:enumeration value="gradient"/>
+			<xs:enumeration value="palette"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="FontFamilyType">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[a-zA-Z\s\-,_]*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="fieldIdType">
+    	<xs:restriction base="xs:string">
+    		<xs:pattern value="[0-9]+|(([0-9])+[.]([0-9])+)"/>
+    	</xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="MultiFieldIdType">
+    	<xs:restriction base="xs:string">
+    		<xs:pattern value="(([0-9]+[,]*)+|((([0-9])+[.]([0-9])+)[,]*)+)+"/>
+    	</xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="yfieldsIdType">
+    	<xs:restriction base="xs:string">
+    		<xs:pattern value="(([A-z]+):([0-9]*|(([0-9])+[.]([0-9])+))[,]*)+"/>
+    	</xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="legendPosType">
+    	<xs:restriction base="xs:string">
+    		<xs:pattern value="none|center.top|right.center|left.center|center.bottom"/>
+    	</xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="DisplayValType">
+    	<xs:restriction base="xs:string">
+    		<xs:enumeration value="sum"/>
+			<xs:enumeration value="min"/>
+			<xs:enumeration value="max"/>
+			<xs:enumeration value="median"/>
+			<xs:enumeration value="avg"/>
+			<xs:enumeration value="count"/>
+			<xs:enumeration value="distinctCount"/>
+    	</xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="orderType">
+    	<xs:restriction base="xs:string">
+    		<xs:enumeration value="lowestToHighest"/>
+			<xs:enumeration value="highestToLowest"/>
+    	</xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="RankingType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="default"/>
+			<xs:enumeration value="defaultInReverse"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LinkNameType">
+    	<xs:restriction base="xs:string">
+    		<xs:pattern value="[A-Za-z0-9_\-]*"/>
+    	</xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="ResultComponentType">
+    	<xs:restriction base="xs:string">
+    		<xs:enumeration value="report"/>
+    		<xs:enumeration value="page"/>
+    	</xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="NumberScaleType">
+    	<xs:restriction base="xs:string">
+    	    <xs:enumeration value="none"/>
+    		<xs:enumeration value="K"/>
+    		<xs:enumeration value="M"/>
+    		<xs:enumeration value="B"/>
+    	</xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TextDisplayType">
+    	<xs:restriction base="xs:string">
+    		<xs:enumeration value="actual"/>
+    		<xs:enumeration value="percentage"/>
+    		<xs:enumeration value="fraction"/>
+    		<xs:enumeration value="Percentage against total value"/>
+    		<xs:enumeration value="Percentage against a number"/>
+    		<xs:enumeration value="Fraction with total value in denominator"/>
+    		<xs:enumeration value="Field Value"/>
+    	</xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="DecimalPlacesType">
+	    <xs:restriction base="xs:integer">
+	      <xs:minInclusive value="0"/>
+	      <xs:maxInclusive value="3"/>
+	    </xs:restriction>
+  	</xs:simpleType>
+    <xs:simpleType name="IconDataType">
+    	<xs:restriction base="xs:string">
+    		<xs:enumeration value="outline"/>
+    		<xs:enumeration value="solid"/>
+    	</xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="CountForType">
+    	<xs:restriction base="xs:string">
+    		<xs:enumeration value="all"/>
+    		<xs:enumeration value="open"/>
+    		<xs:enumeration value="closed"/>
+    	</xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="RedirectionType">
+    	<xs:restriction base="xs:string">
+    		<xs:enumeration value="none"/>
+    		<xs:enumeration value="form"/>
+    		<xs:enumeration value="report"/>
+    		<xs:enumeration value="page"/>
+    		<xs:enumeration value="url"/>
+    	</xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="DateGroupingType">
+    	<xs:restriction base="xs:string">
+    		<xs:enumeration value="actual"/>
+    		<xs:enumeration value="year"/>
+			<xs:enumeration value="month_year"/>
+			<xs:enumeration value="quarter_year"/>
+    	</xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="FontMinMaxType">
+    	<xs:restriction base="xs:string">
+
+    		<xs:pattern value="[1-9]|[1-9](px|rem)|[1-9][0-9](px|rem)|(([0-9])+[.]([0-9])+)+(px|rem)"/>
+    	</xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="ExecuteActionWorkflowType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="atOnce"/>
+			<xs:enumeration value="afterConfirmation"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SDPModuleType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="task"/>
+			<xs:enumeration value="request"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="TypeOfViewer">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="AR"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ViewerMarkerInputType">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="(([0-9]+[,]*)*|([A-Za-z0-9\-_\s]+[,]*)+)*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ViewerDirectInputType">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="(((\$\{)[0-9a-zA-Z_]*(\}))+[,]*)*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ElementIdentifierNameType">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[\p{L}\p{M}\p{N}\-_\r\t *@/\\!.:|~&amp;]{1,50}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="frameType">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="appStudio"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="PanelLimit">
+		<xs:restriction base="xs:integer">
+			<xs:minInclusive value="1"/>
+			<xs:maxInclusive value="15"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="ItemsPerRow">
+		<xs:restriction base="xs:integer">
+			<xs:minInclusive value="1"/>
+			<xs:maxInclusive value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:complexType name="panelType">
+		<xs:sequence>
+			<xs:element name="pr" type="prType" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="styleGroup"/>
+		<xs:attributeGroup ref="bgPropertiesGroup"/>
+		<xs:attributeGroup ref="idTitleGroup"/>
+		<xs:attributeGroup ref="elementIdentifiers"/>
+		<xs:attribute name="isMiniBuilderCustomized" type="BooleanType"/>
+	</xs:complexType>
+
+	<xs:complexType name="boardType">
+		<xs:sequence>
+			<xs:element name="boardHeader" type="boardHeaderType" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="boardLayout" type="boardLayoutType" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="idTitleGroup"/>
+		<xs:attributeGroup ref="elementIdentifiers"/>
+		<xs:attribute name="appId" type="MultiDigitType"/>
+		<xs:attribute name="formId" type="MultiDigitType"/>
+		<xs:attribute name="appLinkName" type="LinkNameType"/>
+		<xs:attribute name="formLinkName" type="LinkNameType"/>
+		<xs:attribute name="rankBy" type="DataType"/>
+		<xs:attribute name="groupById" type="fieldIdType"/>
+		<xs:attribute name="rankAggregate" type="DisplayValType"/>
+		<xs:attribute name="rankById" type="DataType"/>
+		<xs:attribute name="rankOrder" type="orderType"/>
+		<xs:attribute name="groupBy" type="DataType"/>
+		<xs:attribute name="criteriaString" type="DataType"/>
+		<xs:attribute name="criteriaFileId" type="MultiDigitType"/>
+		<xs:attribute name="limit" type="PanelLimit"/>
+		<xs:attribute name="dateGrouping" type="DateGroupingType"/>
+		<xs:attribute name="items" type="ItemsPerRow"/>
+		<xs:attribute name="layoutType">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:pattern value="grid|carousel"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attributeGroup ref="styleGroup"/>
+	</xs:complexType>
+
+	<xs:complexType name="boardHeaderType">
+		<xs:sequence>
+			<xs:element name="pr" type="prType" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="idTitleGroup"/>
+		<xs:attributeGroup ref="styleGroup"/>
+	</xs:complexType>
+
+	<xs:complexType name="boardLayoutType">
+		<xs:sequence>
+			<xs:element name="pr" type="prType" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="styleGroup"/>
+	</xs:complexType>
+
+	<xs:complexType name="prType">
+		<xs:sequence>
+			<xs:element name="pc" type="pcType" minOccurs="1" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="id" type="antisamyfilter_creator"/>
+		<xs:attribute name="vert-align" type="verticalAlignmentType"/>
+		<xs:attribute name="width" type="HeightAndWidthType"/>
+		<xs:attribute name="height" type="HeightAndWidthType"/>
+		<xs:attribute name="max-width" type="HeightAndWidthType"/>
+		<xs:attribute name="min-width" type="HeightAndWidthType"/>
+		<xs:attribute name="white-space" type="WhiteSpaceType"/>
+	</xs:complexType>
+
+	<xs:complexType name="pcType">
+		<xs:choice minOccurs="0">
+			<xs:element name="pr" type="prType" maxOccurs="unbounded"/>
+			<xs:element name="text" type="textType" maxOccurs="1"/>
+			<xs:element name="image" type="imageType" maxOccurs="1"/>
+			<xs:element name="button" type="buttonType" maxOccurs="1"/>
+			<xs:element name="line" type="lineType" maxOccurs="1"/>
+			<xs:element name="spacer" type="spacerType" maxOccurs="1"/>
+		</xs:choice>
+		<xs:attributeGroup ref="styleGroup"/>
+		<xs:attributeGroup ref="actionGroup"/>
+		<xs:attribute name="id" type="antisamyfilter_creator"/>
+		<xs:attribute name="contentType" type="DataType"/>
+		<xs:attribute name="max-width" type="HeightAndWidthType"/>
+	</xs:complexType>
+
+	<xs:complexType name="textType">
+		<xs:sequence>
+			<xs:element name="prefix" type="prefixSuffixType" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="suffix" type="prefixSuffixType" minOccurs="0" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="styleGroup"/>
+		<xs:attributeGroup ref="actionGroup"/>
+		<xs:attributeGroup ref="textPropertiesGroup"/>
+		<xs:attribute name="value" type="DataTypeWithMinimumLength" use="required"/>
+		<xs:attribute name="presetId" type="MultiDigitType"/>
+		<xs:attribute name="variableId" type="MultiDigitType"/>
+		<xs:attribute name="white-space" type="WhiteSpaceType"/>
+		<xs:attribute name="type" type="PanelDisplayType"/>
+		<xs:attribute name="module" type="SDPModuleType"/>
+		<xs:attribute name="viewId" type="DataType"/>
+		<xs:attribute name="deptId" type="DataType"/>
+		<xs:attribute name="connectionId" type="MultiDigitType"/>
+		<xs:attribute name="connectionLinkName" type="LinkNameType"/>
+		<xs:attribute name="portalId" type="MultiDigitType"/>
+		<xs:attribute name="projectId" type="MultiDigitType"/>
+		<xs:attribute name="countFor" type="CountForType"/>
+		<xs:attribute name="projectType" type="DataType"/>
+		<xs:attribute name="resourceId" type="DataType"/>
+		<xs:attribute name="worksheetName" type="DataType"/>
+		<xs:attribute name="cellAddress" type="DataType"/>
+		<xs:attribute name="namedRange" type="DataType"/>
+		<xs:attribute name="displayOption" type="DataType"/>
+		<xs:attribute name="displayValue" type="DataType"/>
+		<xs:attribute name="link" type="DataType"/>
+		<xs:attribute name="trueLabel" type="DataType"/>
+		<xs:attribute name="falseLabel" type="DataType"/>
+		<xs:attribute name="linkToView" type="BooleanType"/>
+		<xs:attribute name="delimiter" type="DataType"/>
+		<xs:attribute name="numOfLines" type="MultiDigitType"/>
+		<xs:attribute name="lineHeight" type="MultiDigitType"/>
+		<xs:attribute name="renderAsHtml" type="BooleanType"/>
+		<xs:attribute name="criteriaRule" type="DataType"/>
+		<xs:attribute name="ranking" type="RankingType"/>
+	</xs:complexType>
+
+	<xs:complexType name="buttonType">
+		<xs:attributeGroup ref="styleGroup"/>
+		<xs:attributeGroup ref="actionGroup"/>
+		<xs:attribute name="id" type="antisamyfilter_creator"/>
+		<xs:attribute name="size" type="FontMinMaxType"/>
+		<xs:attribute name="text" type="DataTypeWithMinimumLength" use="required"/>
+		<xs:attribute name="type" type="btnShape"/>
+		<xs:attribute name="content" type="DataType"/>
+	</xs:complexType>
+
+	<xs:complexType name="prefixSuffixType">
+		<xs:attribute name="value" type="DataType" use="required"/>
+		<xs:attribute name="size" type="FontMinMaxType"/>
+		<xs:attribute name="color" type="ColorType"/>
+		<xs:attribute name="colorType" type="FillColorType"/>
+		<xs:attribute name="bold" type="BooleanType"/>
+		<xs:attribute name="italic" type="BooleanType"/>
+	</xs:complexType>
+
+	<xs:complexType name="innerGaugeType">
+		<xs:attribute name="value" type="GaugeTargetAndMaxValueType"/>
+		<xs:attribute name="size" type="FontMinMaxType"/>
+		<xs:attribute name="color" type="ColorType"/>
+		<xs:attribute name="fontFamily" type="FontFamilyType"/>
+		<xs:attribute name="bold" type="BooleanType"/>
+		<xs:attribute name="italic" type="BooleanType"/>
+	</xs:complexType>
+
+	<xs:complexType name="innerRangeType">
+		<xs:attribute name="color" type="ColorType"/>
+		<xs:attribute name="width" type="HeightAndWidthType"/>
+	</xs:complexType>
+
+	<xs:complexType name="imageType">
+		<xs:attributeGroup ref="styleGroup"/>
+		<xs:attributeGroup ref="actionGroup"/>
+		<xs:attributeGroup ref="bgPropertiesGroup"/>
+		<xs:attribute name="type" type="imageSrcType" use="required"/>
+		<xs:attribute name="value" type="DataType"/>
+		<xs:attribute name="id" type="antisamyfilter_creator"/>
+		<xs:attribute name="unicodeValue" type="DataType"/>
+		<xs:attribute name="imagePosition" type="bgPositionType"/>
+	</xs:complexType>
+
+	<xs:complexType name="chartType">
+		<xs:attributeGroup ref="idTitleGroup"/>
+		<xs:attributeGroup ref="styleGroup"/>
+		<xs:attributeGroup ref="elementIdentifiers"/>
+		<xs:attribute name="type" type="TypeOfChartType" use="required"/>
+		<xs:attribute name="heightType" type="StyleHeightType"/>
+		<xs:attribute name="heightValue" type="DataType"/>
+		<xs:attribute name="appLinkName" type="LinkNameType"/>
+		<xs:attribute name="appId" type="MultiDigitType"/>
+		<xs:attribute name="formLinkName" type="LinkNameType"/>
+		<xs:attribute name="formid" type="MultiDigitType"/>
+		<xs:attribute name="xfield" type="antisamyfilter_creator"/>
+		<xs:attribute name="xfieldId" type="fieldIdType"/>
+		<xs:attribute name="yfields" type="antisamyfilter_creator"/>
+		<xs:attribute name="yfieldsId" type="yfieldsIdType"/>
+		<xs:attribute name="xtitle" type="DataType"/>
+		<xs:attribute name="ytitle" type="DataType"/>
+		<xs:attribute name="groupBy" type="antisamyfilter_creator"/>
+		<xs:attribute name="groupById" type="fieldIdType"/>
+		<xs:attribute name="legendPos" type="legendPosType"/>
+		<xs:attribute name="theme" type="antisamyfilter_creator"/>
+		<xs:attribute name="DelugeCriteria" type="DataType"/>
+		<xs:attribute name="DelugeCriteriaIds" type="MultiFieldIdType"/>
+		<xs:attribute name="criteriaFileId" type="MultiDigitType"/>
+		<xs:attribute name="importedTemplate" type="BooleanType"/>
+		<xs:attribute name="underlyingReportId" type="MultiDigitType"/>
+		<xs:attribute name="underlyingReport" type="LinkNameType"/>
+		<xs:attribute name="showDataLabel" type="BooleanType"/>
+		<xs:attribute name="allowPublicAccess" type="BooleanType"/>
+		<xs:attribute name="quickFilterIds" type="MultiFieldIdType"/>
+		<xs:attribute name="quickFilters" type="antisamyfilter_creator"/>
+		<xs:attribute name="yAxisInterval" type="IntervalType"/>
+		<xs:attribute name="dateGrouping" type="DateGroupingType"/>
+	</xs:complexType>
+
+	<xs:complexType name="embedType">
+        <xs:attribute name="url" type="DataType" use="required"/>
+        <xs:attribute name="frameBorder" type="DataType"/>
+        <xs:attribute name="name" type="DataType"/>
+        <xs:attribute name="scrolling" type="DataType"/>
+        <xs:attribute name="importedTemplate" type="BooleanType"/>
+        <xs:attributeGroup ref="styleGroup"/>
+        <xs:attributeGroup ref="idTitleGroup"/>
+		<xs:attributeGroup ref="elementIdentifiers"/>
+	</xs:complexType>
+
+	<xs:complexType name="formType">
+		<xs:attribute name="appLinkName" type="LinkNameType"/>
+		<xs:attribute name="appId" type="MultiDigitType"/>
+		<xs:attribute name="linkName" type="LinkNameType"/>
+		<xs:attribute name="formId" type="MultiDigitType"/>
+		<xs:attribute name="searchString" type="DataType"/>
+		<xs:attribute name="zc_NextUrl" type="DataType"/>
+		<xs:attribute name="urlCompId" type="MultiDigitType"/>
+		<xs:attribute name="urlAppId" type="MultiDigitType"/>
+		<xs:attribute name="urlType" type="RedirectionType"/>
+		<xs:attribute name="urlAppLinkName" type="LinkNameType"/>
+		<xs:attribute name="zc_OpenUrlIn" type="RedirectionTargetType"/>
+		<xs:attribute name="zc_SubmitVal" type="DataType"/>
+		<xs:attribute name="zc_SuccMsg" type="DataType"/>
+		<xs:attribute name="heightType" type="StyleHeightType"/>
+		<xs:attribute name="heightValue" type="DataType"/>
+		<xs:attribute name="zc_Header" type="BooleanType"/>
+		<xs:attribute name="zc_ResetVal" type="DataType"/>
+		<xs:attributeGroup ref="styleGroup"/>
+        <xs:attributeGroup ref="idTitleGroup"/>
+		<xs:attributeGroup ref="elementIdentifiers"/>
+        <xs:attribute name="importedTemplate" type="BooleanType"/>
+        <xs:attribute name="isCompPublished" type="BooleanType"/>
+		<xs:attribute name="allowPublicAccess" type="BooleanType"/>
+	</xs:complexType>
+
+	<xs:complexType name="reportType">
+		<xs:attribute name="appLinkName" type="LinkNameType"/>
+		<xs:attribute name="appId" type="MultiDigitType"/>
+		<xs:attribute name="linkName" type="LinkNameType"/>
+		<xs:attribute name="heightType" type="StyleHeightType"/>
+		<xs:attribute name="heightValue" type="DataType"/>
+		<xs:attribute name="formId" type="MultiDigitType"/>
+		<xs:attribute name="iszreport" type="BooleanType"/>
+		<xs:attribute name="criteriaIds" type="DataType"/>
+		<xs:attribute name="reportId" type="MultiDigitType"/>
+		<xs:attribute name="zc_Print" type="BooleanType"/>
+		<xs:attribute name="zc_Export" type="BooleanType"/>
+		<xs:attribute name="searchString" type="DataType"/>
+		<xs:attribute name="criteriaString" type="DataType"/>
+		<xs:attribute name="criteriaFileId" type="MultiDigitType"/>
+		<xs:attribute name="zc_Header" type="BooleanType"/>
+		<xs:attribute name="zc_Footer" type="BooleanType"/>
+		<xs:attribute name="zc_SecHeader" type="BooleanType"/>
+		<xs:attribute name="zc_AddRec" type="BooleanType"/>
+		<xs:attribute name="zc_EditRec" type="BooleanType"/>
+		<xs:attribute name="zc_DelRec" type="BooleanType"/>
+		<xs:attribute name="zc_DuplRec" type="BooleanType"/>
+		<xs:attribute name="zc_EditBulkRec" type="BooleanType"/>
+		<xs:attribute name="zc_BulkDelete" type="BooleanType"/>
+		<xs:attribute name="zc_BulkDuplicate" type="BooleanType"/>
+		<xs:attribute name="zc_SaveRec" type="BooleanType"/>
+		<xs:attribute name="zc_Filter" type="BooleanType"/>
+		<xs:attribute name="zc_Search" type="BooleanType"/>
+		<xs:attribute name="zc_RetainChanges" type="BooleanType"/>
+		<xs:attribute name="zc_Paging" type="BooleanType"/>
+		<xs:attribute name="zc_RecLimit" type="BooleanType"/>
+		<xs:attribute name="zc_SumRow" type="BooleanType"/>
+		<xs:attribute name="zc_ColMenu" type="BooleanType"/>
+		<xs:attribute name="zc_Summary" type="BooleanType"/>
+		<xs:attribute name="zc_RecSelect" type="BooleanType"/>
+		<xs:attribute name="zc_AltRowClr" type="BooleanType"/>
+		<xs:attribute name="eDiscoveryError" type="BooleanType"/>
+		<xs:attribute name="appName" type="DataType"/>
+		<xs:attribute name="reportName" type="DataType"/>
+		<xs:attribute name="reportType" type="DataType"/>
+		<xs:attribute name="toIDX" type="DataType"/>
+		<xs:attributeGroup ref="styleGroup"/>
+		<xs:attributeGroup ref="idTitleGroup"/>
+		<xs:attributeGroup ref="elementIdentifiers"/>
+		<xs:attribute name="importedTemplate" type="BooleanType"/>
+        <xs:attribute name="isCompPublished" type="BooleanType"/>
+		<xs:attribute name="allowPublicAccess" type="BooleanType"/>
+	</xs:complexType>
+
+	<xs:complexType name="dspType">
+		<xs:attribute name="htmlViewId" type="DataType"/>
+		<xs:attributeGroup ref="styleHeight"/>
+		<xs:attributeGroup ref="styleGroup"/>
+		<xs:attributeGroup ref="idTitleGroup"/>
+		<xs:attributeGroup ref="elementIdentifiers"/>
+		<xs:attribute name="importedTemplate" type="BooleanType"/>
+	</xs:complexType>
+
+	<xs:complexType name="lineType">
+		<xs:attributeGroup ref="styleGroup"/>
+		<xs:attribute name="id" type="antisamyfilter_creator"/>
+		<xs:attribute name="size" type="SingleDigitType"/>
+		<xs:attribute name="type" type="DataType"/>
+	</xs:complexType>
+
+	<xs:complexType name="spacerType">
+		<xs:attributeGroup ref="styleGroup"/>
+		<xs:attribute name="id" type="antisamyfilter_creator"/>
+		<xs:attribute name="size" type="SingleDigitType"/>
+		<xs:attribute name="type" type="DataType"/>
+	</xs:complexType>
+
+    <xs:complexType name="panelListType">
+		<xs:sequence>
+			<xs:element name="pr" type="prType"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="idTitleGroup"/>
+		<xs:attributeGroup ref="styleGroup"/>
+		<xs:attributeGroup ref="bgPropertiesGroup"/>
+		<xs:attribute name="sort" type="DataType"/>
+		<xs:attribute name="DelugeCriteria" type="DataType"/>
+		<xs:attribute name="limit" type="DataType"/>
+		<xs:attribute name="formName" type="DataType"/>
+		<xs:attribute name="groupBy" type="DataType"/>
+		<xs:attribute name="columncount" type="DataType"/>
+		<xs:attribute name="listType" type="DataType"/>
+	</xs:complexType>
+
+	<xs:complexType name="searchType">
+		<xs:sequence>
+			<xs:element name="searchbar" type="searchbarbtntype" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="searchbutton" type="searchbarbtntype" minOccurs="0" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="idTitleGroup"/>
+		<xs:attributeGroup ref="elementIdentifiers"/>
+		<xs:attribute name="style" type="MultiDigitType"/>
+		<xs:attribute name="appId" type="MultiDigitType"/>
+		<xs:attribute name="reportId" type="MultiDigitType"/>
+		<xs:attribute name="pageId" type="MultiDigitType"/>
+		<xs:attribute name="parameters" type="DataType"/>
+		<xs:attribute name="criteriaString" type="DataType"/>
+		<xs:attribute name="DelugeCriteriaIds" type="MultiFieldIdType"/>
+		<xs:attribute name="criteriaFileId" type="MultiDigitType"/>
+		<xs:attribute name="shape" type="btnShape"/>
+		<xs:attribute name="placeholder" type="DataTypeWithMinimumLength"/>
+		<xs:attribute name="defaultValue" type="DataTypeWithMinimumLength"/>
+		<xs:attribute name="resultComponent" type="ResultComponentType" use="required"/>
+		<xs:attribute name="target" type="TargetType"/>
+		<xs:attribute name="appLinkName" type="LinkNameType"/>
+		<xs:attribute name="linkName" type="LinkNameType"/>
+        <xs:attribute name="isCompPublished" type="BooleanType"/>
+		<xs:attribute name="allowPublicAccess" type="BooleanType"/>
+		<xs:attribute name="popupWidth" type="HeightAndWidthType"/>
+		<xs:attribute name="popupHeight" type="HeightAndWidthType"/>
+		<xs:attributeGroup ref="styleGroup"/>
+	</xs:complexType>
+
+	<xs:complexType name="searchbarbtntype">
+		<xs:attribute name="bold" type="BooleanType"/>
+		<xs:attribute name="italic" type="BooleanType"/>
+		<xs:attribute name="color" type="ColorType"/>
+		<xs:attribute name="colorType" type="FillColorType"/>
+		<xs:attribute name="bgColor" type="ColorType"/>
+		<xs:attribute name="bgColorType" type="FillColorType"/>
+		<xs:attribute name="fontSize" type="FontMinMaxType"/>
+	</xs:complexType>
+
+	<xs:complexType name="widgetsType">
+		<xs:attributeGroup ref="idTitleGroup"/>
+		<xs:attributeGroup ref="styleHeight"/>
+		<xs:attributeGroup ref="styleGroup"/>
+		<xs:attributeGroup ref="elementIdentifiers"/>
+		<xs:attribute name="widgetsId" type="DataType"/>
+		<xs:attribute name="type" type="DataType"/>
+		<xs:attribute name="name" type="DataType"/>
+		<xs:attribute name="linkName" type="LinkNameType"/>
+		<xs:attribute name="importedTemplate" type="BooleanType"/>
+		<xs:attribute name="installedExtensionId" type="DataType"/>
+		<xs:attribute name="extensionLinkName" type="LinkNameType"/>
+	</xs:complexType>
+
+	<xs:complexType name="gaugeRangeType">
+		<xs:sequence>
+			<xs:element name="range" type="innerRangeType" minOccurs="1" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="gaugeType">
+		<xs:sequence>
+			<xs:element name="target" type="innerGaugeType" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="ranges" type="gaugeRangeType" minOccurs="0" maxOccurs="1"/>
+			<xs:element name="maximumvalue" type="innerGaugeType" minOccurs="0" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attributeGroup ref="styleGroup"/>
+		<xs:attributeGroup ref="textPropertiesGroup"/>
+		<xs:attributeGroup ref="elementIdentifiers"/>
+		<xs:attribute name="value" type="DataTypeWithMinimumLength"/>
+        <xs:attribute name="title" type="DataTypeWithMinimumLength"/>
+        <xs:attribute name="titleSize" type="FontMinMaxType"/>
+		<xs:attribute name="boldTitle" type="BoldType"/>
+		<xs:attribute name="italicTitle" type="ItalicType"/>
+        <xs:attribute name="titleColor" type="ColorType"/>
+        <xs:attribute name="titleFontFamily" type="FontFamilyType"/>
+        <xs:attribute name="titleEnabled" type="BooleanType"/>
+        <xs:attribute name="rowtitleenabled" type="BooleanType"/>
+		<xs:attribute name="displayVal" type="DisplayValType"/>
+		<xs:attribute name="displayId" type="GaugeDisplayType"/>
+		<xs:attribute name="maxVal" type="GaugeTargetAndMaxValueType"/>
+		<xs:attribute name="maximumValue" type="GaugeTargetAndMaxValueType"/>
+		<xs:attribute name="theme" type="antisamyfilter_creator"/>
+		<xs:attribute name="targetVal" type="GaugeTargetAndMaxValueType"/>
+		<xs:attribute name="targetValue" type="GaugeTargetAndMaxValueType"/>
+		<xs:attribute name="type" type="SingleDigitType" use="required"/>
+		<xs:attribute name="targetColor" type="ColorType"/>
+		<xs:attribute name="filledColor" type="ColorType"/>
+		<xs:attribute name="nonFilledColor" type="ColorType"/>
+		<xs:attribute name="needleColor" type="ColorType"/>
+		<xs:attribute name="markerColor" type="ColorType"/>
+        <xs:attribute name="appLinkName" type="LinkNameType"/>
+		<xs:attribute name="formLinkName" type="LinkNameType"/>
+		<xs:attribute name="fieldName" type="DataType"/>
+		<xs:attribute name="importedTemplate" type="BooleanType"/>
+	</xs:complexType>
+
+	<xs:complexType name="viewerType">
+		<xs:attributeGroup ref="idTitleGroup"/>
+		<xs:attributeGroup ref="elementIdentifiers"/>
+		<xs:attribute name="type" type="TypeOfViewer"/>
+		<xs:attribute name="markerInput" type="ViewerMarkerInputType"/>
+		<xs:attribute name="directInput" type="ViewerDirectInputType"/>
+		<xs:attribute name="heightType" type="StyleHeightType"/>
+		<xs:attribute name="heightValue" type="HeightAndWidthType"/>
+		<xs:attribute name="importedTemplate" type="BooleanType"/>
+	</xs:complexType>
+
+	<xs:complexType name="uiblockType">
+		<xs:attributeGroup ref="idTitleGroup"/>
+		<xs:attributeGroup ref="elementIdentifiers"/>
+		<xs:attribute name="type" type="frameType"/>
+		<xs:attribute name="importedTemplate" type="BooleanType"/>
+		<xs:attribute name="route" type="DataTypeWithMinimumLength" use="required"/>
+		<xs:attribute name="heightType" type="StyleHeightType"/>
+		<xs:attribute name="heightValue" type="HeightAndWidthType"/>
+	</xs:complexType>
+
+	<xs:complexType name="iteratorType">
+		<xs:attribute name="source" type="DataType"/>
+		<xs:attribute name="collectionId" type="MultiDigitType"/>
+		<xs:attribute name="collectionVarName" type="LinkNameType"/>
+		<xs:attribute name="appId" type="MultiDigitType"/>
+		<xs:attribute name="formId" type="MultiDigitType"/>
+		<xs:attribute name="criteriaFileId" type="MultiDigitType"/>
+		<xs:attribute name="criteriaString" type="DataType"/>
+		<xs:attribute name="usedFieldIds" type="DataType"/>
+		<xs:attribute name="usedFieldLinkNames" type="DataType"/>
+		<xs:attribute name="importedTemplate" type="BooleanType"/>
+		<xs:attribute name="appLinkName" type="LinkNameType"/>
+		<xs:attribute name="formLinkName" type="LinkNameType"/>
+		<xs:attribute name="sortBy" type="LinkNameType"/>
+	</xs:complexType>
+
+	<xs:attributeGroup name="idTitleGroup">
+        <xs:attribute name="id" type="antisamyfilter_creator"/>
+    	<xs:attribute name="title" type="DataTypeWithMinimumLength"/>
+        <xs:attribute name="titleSize" type="FontMinMaxType"/>
+		<xs:attribute name="boldTitle" type="BoldType"/>
+		<xs:attribute name="italicTitle" type="ItalicType"/>
+        <xs:attribute name="titleColor" type="ColorType"/>
+        <xs:attribute name="titleFontFamily" type="FontFamilyType"/>
+        <xs:attribute name="titleEnabled" type="BooleanType"/>
+        <xs:attribute name="rowtitleenabled" type="BooleanType"/>
+	</xs:attributeGroup>
+
+	<xs:attributeGroup name="actionGroup">
+        <xs:attribute name="functionName" type="DataType"/>
+		<xs:attribute name="functionId" type="MultiDigitType"/>
+		<xs:attribute name="parameters" type="DataType"/>
+		<xs:attribute name="target" type="TargetType"/>
+		<xs:attribute name="action" type="PanelActionType"/>
+		<xs:attribute name="url" type="DataType"/>
+		<xs:attribute name="appLinkName" type="LinkNameType"/>
+		<xs:attribute name="actionAppId" type="MultiDigitType"/>
+		<xs:attribute name="componentLinkName" type="LinkNameType"/>
+		<xs:attribute name="actionCompId" type="MultiDigitType"/>
+		<xs:attribute name="successMsg" type="DataType"/>
+		<xs:attribute name="popupWidth" type="HeightAndWidthType"/>
+		<xs:attribute name="popupHeight" type="HeightAndWidthType"/>
+		<xs:attribute name="executeWorkflow" type="ExecuteActionWorkflowType"/>
+		<xs:attribute name="confirmationMsg" type="DataType"/>
+		<xs:attribute name="confirmButtonText" type="DataType"/>
+		<xs:attribute name="cancelButtonText" type="DataType"/>
+		<xs:attribute name="actionId" type="DataTypeWithMinimumLength"/>
+		<xs:attribute name="actionName" type="DataTypeWithMinimumLength"/>
+		<xs:attribute name="allowPublicAccess" type="BooleanType"/>
+	</xs:attributeGroup>
+
+	<xs:attributeGroup name="styleGroup">
+		<xs:attribute name="borderColor" type="ColorType"/>
+		<xs:attribute name="borderColorType" type="FillColorType"/>
+		<xs:attribute name="cornerRadius" type="PixelOrPercentageType"/>
+		<xs:attribute name="width" type="HeightAndWidthType"/>
+		<xs:attribute name="height" type="HeightAndWidthType"/>
+		<xs:attribute name="display" type="DataType"/>
+    	<xs:attribute name="min-width" type="HeightAndWidthType"/>
+		<xs:attribute name="background" type="DataType"/>
+		<xs:attribute name="bgColorType" type="FillColorType"/>
+		<xs:attribute name="colorType" type="FillColorType"/>
+		<xs:attribute name="bgColor" type="ColorType"/>
+		<xs:attribute name="bgImage" type="DataType"/>
+		<xs:attribute name="bgImageRepeat" type="bgRepeatType"/>
+		<xs:attribute name="bgHorizontalAlign" type="horizontalAlignmentType"/>
+		<xs:attribute name="bgVerticalAlign" type="verticalAlignmentType"/>
+		<xs:attribute name="fontWeight" type="DataType"/>
+		<xs:attribute name="fontStyle" type="DataType"/>
+		<xs:attribute name="color" type="ColorType"/>
+		<xs:attribute name="fontSize" type="SingleDigitType"/>
+		<xs:attribute name="fontFamily" type="FontFamilyType"/>
+		<xs:attribute name="margin" type="PixelOrPercentageType"/>
+		<xs:attribute name="padding" type="PixelOrPercentageType"/>
+		<xs:attribute name="paddingLeft" type="PixelOrPercentageType"/>
+		<xs:attribute name="paddingRight" type="PixelOrPercentageType"/>
+		<xs:attribute name="paddingTop" type="PixelOrPercentageType"/>
+		<xs:attribute name="paddingBottom" type="PixelOrPercentageType"/>
+		<xs:attribute name="marginLeft" type="PixelOrPercentageType"/>
+		<xs:attribute name="marginTop" type="PixelOrPercentageType"/>
+		<xs:attribute name="marginRight" type="PixelOrPercentageType"/>
+		<xs:attribute name="marginBottom" type="PixelOrPercentageType"/>
+		<xs:attribute name="borderWidth" type="PixelOrPercentageType"/>
+		<xs:attribute name="borderLeftWidth" type="PixelOrPercentageType"/>
+		<xs:attribute name="borderRightWidth" type="PixelOrPercentageType"/>
+		<xs:attribute name="borderTopWidth" type="PixelOrPercentageType"/>
+		<xs:attribute name="borderBottomWidth" type="PixelOrPercentageType"/>
+		<xs:attribute name="textAlign" type="horizontalAlignmentType"/>
+		<xs:attribute name="align" type="horizontalAlignmentType"/>
+		<xs:attribute name="bold" type="BooleanType"/>
+		<xs:attribute name="shadow">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:pattern value="none|Thin|Light|Medium|Bold|Heavy|(-?\d+\.?\d*)px\s+(-?\d+\.?\d*)px\s+(\d+\.?\d*)px\s+(\d+\.?\d*)px\s+(#[\da-fA-F]{3,8})"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="italic" type="BooleanType"/>
+		<xs:attribute name="strike" type="BooleanType"/>
+		<xs:attribute name="underline" type="BooleanType"/>
+		<xs:attribute name="uppercase" type="BooleanType"/>
+		<xs:attribute name="bgtype" type="imageSrcType"/>
+		<xs:attribute name="bgImagePosition" type="bgPositionType"/>
+		<xs:attribute name="overlayColor" type="ColorType"/>
+		<xs:attribute name="itemGap" type="PixelOrPercentageType"/>
+		<xs:attribute name="vAlign" type="verticalAlignmentType"/>
+		<xs:attribute name="hAlign" type="horizontalAlignmentType"/>
+	</xs:attributeGroup>
+
+	<xs:attributeGroup name="styleHeight">
+		<xs:attribute name="heightType" type="StyleHeightType"/>
+		<xs:attribute name="heightValue" type="HeightAndWidthType"/>
+	</xs:attributeGroup>
+
+	<xs:attributeGroup name="bgPropertiesGroup">
+		<xs:attribute name="fileId" type="DataType"/>
+		<xs:attribute name="size" type="FontMinMaxType"/>
+		<xs:attribute name="criteria" type="DataType"/>
+		<xs:attribute name="iconType" type="IconDataType"/>
+	</xs:attributeGroup>
+
+	<xs:attributeGroup name="textPropertiesGroup">
+		<xs:attribute name="id" type="antisamyfilter_creator"/>
+		<xs:attribute name="size" type="FontMinMaxType"/>
+		<xs:attribute name="criteriaString" type="DataType"/>
+		<xs:attribute name="DelugeCriteria" type="DataType"/>
+		<xs:attribute name="criteria" type="DataType"/>
+		<xs:attribute name="DelugeCriteriaIds" type="MultiFieldIdType"/>
+		<xs:attribute name="criteriaFileId" type="MultiDigitType"/>
+		<xs:attribute name="appId" type="MultiDigitType"/>
+		<xs:attribute name="formId" type="MultiDigitType"/>
+		<xs:attribute name="fieldId" type="MultiFieldIdType"/>
+		<xs:attribute name="zc_dflt" type="DataType"/>
+		<xs:attribute name="displayType" type="TextDisplayType"/>
+		<xs:attribute name="displayField" type="DataType"/>
+		<xs:attribute name="compareTo" type="DataType"/>
+		<xs:attribute name="decimalPlaces" type="DecimalPlacesType"/>
+		<xs:attribute name="isDefault" type="BooleanType"/>
+		<xs:attribute name="isIndianFormat" type="BooleanType"/>
+		<xs:attribute name="decimalSeperator" type="decimalSeperator"/>
+		<xs:attribute name="thousandsSeperator" type="thousandsSeperator"/>
+		<xs:attribute name="numberScale" type="NumberScaleType"/>
+	</xs:attributeGroup>
+
+	<xs:attributeGroup name="elementIdentifiers">
+		<xs:attribute name="elementName" type="ElementIdentifierNameType"/>
+	</xs:attributeGroup>
+</xs:schema>

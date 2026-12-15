@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:simpleType name="PanelDisplayType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Text"/>
+            <xs:enumeration value="Form Data"/>
+            <xs:enumeration value="deskCount"/>
+            <xs:enumeration value="projectsData"/>
+            <xs:enumeration value="sheetValue"/>
+            <xs:enumeration value="field"/>
+            <xs:enumeration value="preset"/>
+            <xs:enumeration value="variable"/>
+            <xs:enumeration value="Aggregate"/>
+            <xs:enumeration value="boardData"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="PanelActionType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="OpenURL"/>
+            <xs:enumeration value="OpenForm"/>
+            <xs:enumeration value="OpenReport"/>
+            <xs:enumeration value="OpenPage"/>
+            <xs:enumeration value="ExecuteFunction"/>
+            <xs:enumeration value="Link"/>
+            <xs:enumeration value="Form"/>
+            <xs:enumeration value="Report"/>
+            <xs:enumeration value="Page"/>
+            <xs:enumeration value="Function"/>
+            <xs:enumeration value="Share"/>
+            <xs:enumeration value="CustomAction"/>
+            <xs:enumeration value="UnderlyingData"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

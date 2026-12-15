@@ -1,0 +1,20 @@
+<?xml version="1.0" ?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<xs:include schemaLocation="schema-pageelemconf.xsd"/>
+
+	<xs:element name="panel" type="panelType" />
+	<xs:element name="chart" type="chartType" />
+	<xs:element name="search" type="searchType" />
+	<xs:element name="report" type="reportType" />
+	<xs:element name="gauge" type="gaugeType" />
+	<xs:element name="embed" type="embedType" />
+	<xs:element name="form" type="formType" />
+	<xs:element name="dsp" type="dspType" />
+ 	<xs:element name="dspZml" type="dspType" />
+	<xs:element name="widgets" type="widgetsType" />
+	<xs:element name="viewer" type="viewerType" />
+	<xs:element name="uiblock" type="uiblockType" />
+	<xs:element name="board" type="boardType" />
+	<xs:element name="text" type="textType" />
+	<xs:element name="iterator" type="iteratorType" />
+</xs:schema>

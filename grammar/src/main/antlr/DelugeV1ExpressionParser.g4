@@ -1,0 +1,640 @@
+parser grammar DelugeV1ExpressionParser;
+
+@header
+{
+import com.zoho.deluge.v1.generator.antlr4.grammar.error.DelugeRecognitionException;
+}
+
+options {
+	tokenVocab=DelugeV1Lexer;
+	}
+
+myFetchEndless : identifier (DOT_SYMBOL memberIdentifier)*;
+
+expression
+	: bracketExpression
+	| constantExpression
+	| collectionExpression
+	| callOrAccess
+	| NOT_SYMBOL expression
+	| expression IN (boundaryPhrase |expression)
+	| SUBTRACTION_SYMBOL (WHOLE_NUMBER_CONSTANT|DECIMAL_NUMBER_CONSTANT)
+	| expression DOT_SYMBOL functionCall
+	| expression (MULTIPLICATION_SYMBOL|DIVISION_SYMBOL|MODULO_SYMBOL) expression
+	| expression (ADDITION_SYMBOL|SUBTRACTION_SYMBOL) expression
+	| expression (GREATER_THAN_SYMBOL | GREATER_THAN_EQUALS_SYMBOL | LESSER_THAN_SYMBOL | LESSER_THAN_EQUALS_SYMBOL) expression
+	| expression (EQUALS_SYMBOL | DOUBLE_EQUALS_SYMBOL | IS) expression
+	| expression NOT_EQUALS_SYMBOL expression
+	| expression DOUBLE_AND_SYMBOL expression
+	| expression DOUBLE_OR_SYMBOL expression
+	| expression COLON_SYMBOL expression
+	| expression (NOT_IN | IS_NOT) expression
+	;
+
+bracketExpression : OPEN_PARANTHESIS_SYMBOL expression CLOSE_PARANTHESIS_SYMBOL
+                  ;
+
+constantExpression
+	: DOUBLE_QOUTE_CONSTANT
+	| SINGLE_QOUTE_CONSTANT
+	| WHOLE_NUMBER_CONSTANT
+	| DECIMAL_NUMBER_CONSTANT
+	| BOOLEAN_CONSTANT
+	| NULL_CONSTANT
+	;
+
+collectionExpression
+	: OPEN_CURLY_BRACE_SYMBOL (expression (COMMA_SYMBOL expression)*)? CLOSE_CURLY_BRACE_SYMBOL
+	| OPEN_SQUARE_BRACE_SYMBOL (expression (COMMA_SYMBOL expression)*)? CLOSE_SQUARE_BRACE_SYMBOL
+	;
+
+identifier
+	:VOID_DATATYPE
+	|INT_DATATYPE
+	|FLOAT_DATATYPE
+	|STRING_DATATYPE
+	|BOOLEAN_DATATYPE
+	|MAP_DATATYPE
+	|LIST_DATATYPE
+	|DATE_DATATYPE
+	|DATETIME_DATATYPE
+	|COLLECTION_DATATYPE
+	|SENDMAIL
+	|SENDSMS
+	|INVOKEURL
+	|INVOKEINTEGRATION
+	|INVOKEAPI
+	|ZIA
+	|SERVICE
+	|PATH
+	|OFFSET
+	|LIMIT
+	|BODY
+	|PUSHNOTIFICATION
+	|FROM
+	|TO
+	|CC
+	|BCC
+	|REPLY
+	|SUBJECT
+	|MESSAGE
+	|ATTACHMENTS
+	|LANGUAGE
+	|CONTENT
+	|CONNECTION
+	|TYPE
+	|TRIM
+	|TAGS
+	|URL
+	|PARAMETERS
+	|HEADERS
+	|DETAILED
+	|VIEW
+	|REPORT
+	|FILE
+	|FILES
+	|FILE_TYPES
+    | GET
+    | POST
+    | PUT
+    | DELETE
+    | PATCH
+    | HEAD
+    | OPTIONS
+	|INFO
+	|ALERT
+	|CANCEL
+	|SUBMIT
+	|THROWS
+	|THROW
+	|IF
+	|ELSE
+	|FOR
+	|EACH
+	|INDEX
+	|TRY
+	|CATCH
+	|RETURN
+	|BREAK
+	|CONTINUE
+	|NOT
+	|AGO
+	|THIS
+	|WEEK
+	|MONTH
+	|YEAR
+	|DAYS
+	|WEEKS
+	|MONTHS
+	|YEARS
+	|NEXT
+	|LAST
+	|SPECIAL_IDENTIFIER
+	|IDENTIFIER
+	|RESPONSE
+	|FORMAT
+	|DECODING
+	|ADD_TEXT
+	|INSERT
+	|DESC
+	|ASC
+	|INTO
+	|THROWS
+	|CLEAR
+	|ENABLE
+	|DISABLE
+	|HIDE
+	|SHOW
+	|FOCUS
+	|PICKLISTOPERATOR
+	|APPEND
+	|SUCCESS
+	|RELOAD
+	|SHARE
+	|UNSHARE
+	|APPLICATION_TEXT
+	|SECTION_TEXT
+	|FORM_TEXT
+	|INSERTHTML
+	|EDITORTYPE
+    |TITLE
+	|EXECUTESHELLSCRIPT
+	|ARGUMENTS
+	|ASYNC
+	|FUNCTION
+	|TAG
+	|MESSAGE
+	|DELAY
+	|PROMPT
+	|ACTION
+	|CONTEXT
+	|VENDOR
+	|MODEL
+	|FTP
+    |SFTP
+    |HOST
+    |PORT
+    |ACTION_TYPES
+    |STREAM_DATATYPE
+	|USER
+	|INVOKEAPI_USER
+	|UPDATE
+    |TEMPLATE
+    |PX
+    |KMS
+    |MILES
+    |FIELDSIZE
+    |MEDIUM_TEXT
+    |LARGE_TEXT
+    |INITIAL_TEXT
+    |VALUE
+    |TIME_TEXT
+    |ZONE
+    |ALLOW
+    |HTML
+    |FEATURE
+    |PROPERTY
+    |OLDPOPULATION
+    |APP
+    |ZOHOCRM
+    |SIGN_IN_TEXT
+    |USING_TEXT
+    |DOMAIN_TEXT
+    |SIGN_IN_USING_OPTIONS
+    |PUBLIC
+    |SECURED
+    |DELUGE
+    |VERSION
+    |PAGE
+    |DISPLAYNAME
+    |FIELD_TEXT
+    |ALIGNMENT
+    |LEFT
+    |RIGHT
+    |TOP
+    |BOTTOM
+    |CAPTCHA
+    |ZIA_DEFINITION_TEXT
+    |FIELDTYPES
+    |CURRENCY
+    |ALL
+    |GRID
+    |UPLOAD
+    |SDPOD
+    |EMAIL_TEXT
+    |USERS
+    |RENAMED
+    |VALUES
+    |STAGES
+    |HEIGHT
+    |WIDTH
+    |TOOLTIP
+    |TARGET
+    |SAME
+    |NEW
+    |WINDOW
+    |ENABLEATTRIVALUE
+    |LINK
+    |BROWSE
+    |BROWSE_OPT
+    |SOURCE
+    |PUBLIC_URL
+    |CAMERA
+    |ASPECT
+    |RATIO
+    |ENTRIES
+    |SET
+    |TOOLBARCUST
+    |BACKGROUND
+    |COLOR
+    |DESCRIPTION
+    |FONT
+    |TOOLBAR
+    |SIZE
+    |FAMILY
+    |DISPLAYFORMAT
+    |PHONE_FORMAT
+    |ALLOWEDDAYS
+    |ALLOWEDHOURS
+    |MERIDIEMFORMATS
+    |MUST
+    |HAVE
+    |UNIQUE
+    |COLUMN_TEXT
+    |PAYMENT_TEXT
+    |PAYMENT_TYPE
+    |PAYPALACCOUNT
+    |ENVIRONMENT
+    |PAYPAL_ENV_TYPE
+    |PAYMENT_ADDR
+    |BOOLEAN_OPTIONS
+    |PAYPAL_LANG
+    |PAYMENT_RECURRDURATION
+    |DAY
+    |AMOUNT
+    |QUANTITY
+    |FORMS
+    |REPORTS_TEXT
+    |PAGE_TEXT
+    |ACTIONS_TEXT
+    |ON
+    |EDIT_TEXT
+    |LOAD_TEXT
+    |VALIDATE_TEXT
+    |CLICK_TEXT
+    |INPUT
+    |PRESUBMIT
+    |RESET
+    |BUTTON_TEXT
+    |ROW
+    |SPREADSHEET
+    |SUMMARY
+    |CUSTOM
+    |CALENDAR
+    |TIMELINE
+    |KANBAN
+    |DEFAULT
+    |ROWS
+    |DISPLAY
+    |TOTAL
+    |FIRST
+    |CHARACTERS
+    |ISLINKENABLED
+    |SELECT
+    |UNSELECT
+    |AVERAGE
+    |MIN
+    |MAX
+    |PRINT
+    |FILTERS
+    |SORT_ORDER_TYPES
+    |RECORD_TEXT
+    |COUNT_FUNC
+    |PROPERTIES
+    |GROUP_TEXT
+    |BY
+    |SORT_TEXT
+    |AND
+    |MENU_TEXT
+    |RECORDS_TEXT
+    |PER
+    |LABEL
+    |APPROVAL_TEXT
+    |PROCESS_TEXT
+    |START
+    |WEEKDAYS
+    |END
+    |ALLOWED
+    |VIEWS
+    |LOCATION
+    |BASED
+    |FIELDS_CONFIG_TEXT
+    |SELECTED_TEXT
+    |DEFAULT_ID_TEXT
+    |TEMPLATE_CONFIG_TEXT
+    |DUPLICATE_TEXT
+    |BULK_TEXT
+    |PERMISSION
+    |CHART
+    |CHARTVIEWTYPES
+    |FIELDS_TEXT
+    |LEGEND
+    |HEADER_TEXT
+    |CONFIGURATION
+    |KEY
+    |REPORTTYPES
+    |SCHEDULES_TEXT
+    |FORMSCHEDULE_TEXT
+    |VIEWSCHEDULE_TEXT
+    |CUSTOMSCHEDULE_TEXT
+    |SCHEDULE_TEXT
+    |DETAIL
+    |EXECUTE_TEXT
+    |EVENT_TEXT
+    |AT
+    |DAILY_TEXT
+    |WEEKLY_TEXT
+    |EVERY
+    |MONTHLY_TEXT
+    |REPEAT
+    |YEARLY_TEXT
+    |HOURS
+    |MINUTES
+    |DELAY_UNIT
+    |OF
+    |THE
+    |TILL
+    |SYNTAX
+    |SYNTAXTYPES
+    |FUNCTIONS_TEXT
+    |CUSTOMIZE
+    |LAYOUT
+    |THEME
+    |BASE
+    |ICONS_TEXT
+    |ICON_TEXT
+    |CSS
+    |LOGO
+    |PROFILETYPES
+    |PERMISSIONS
+    |TAB_TEXT
+    |ENABLEDPERMISSIONS
+    |IMPORT_TEXT
+    |EXPORT_TEXT
+    |ALLFIELDVISIBILITY
+    |ENABLED
+    |FIELDPERMISSIONS
+    |REPORTPERMISSIONS
+    |MODULEPERMISSIONS
+    |SHARE_SETTINGS
+    |ROLES_TEXT
+    |SHARING_RULES
+    |PORTAL_SETTINGS
+    |FEATURES
+    |FEATURE_CODE_TEXT
+    |EXPIRATION
+    |EXCEED
+    |IP
+    |GEOFENCING
+    |BLUEPRINT
+    |COMPONENTS_TEXT
+    |INTEGRATION_TEXT
+    |ADDUPDATE_TEXT
+    |VALUES_TEXT
+    |ITEM
+    |SENDER
+    |WORKFLOW_TEXT
+    |HIDE_FIELDS
+    |SHOW_FIELDS
+    |ENABLE_FIELDS
+    |DISABLE_FIELDS
+    |SUCCESS_MESSAGE_TEXT
+    |URL_REDIRECTION
+    |SMS_TEXT
+    |HIDE_ADD_ENTRY
+    |HIDE_DELETE_ENTRY
+    |SHOW_ADD_ENTRY
+    |SHOW_DELETE_ENTRY
+    |SET_FIELD_VALUE
+    |ADD_RECORD
+    |UPDATE_RECORD
+    |DELETE_RECORD
+    |CONNECT_TEXT
+    |PUSH_TEXT
+    |TASKS_TEXT
+    |CONDITION
+    |EXECUTEON
+    |STATUS_TEXT
+    |RULES_TEXT
+    |AUTOMATION_TEXT
+    |CONDITIONAL_TEXT
+    |FORMATTING_TEXT
+    |RELATEDGROUPS_TEXT
+    |RELATEDGROUP_TEXT
+    |RELATEDLIST_TEXT
+    |CUSTOMRELATEDLIST_TEXT
+    |LONG_TEXT
+    |PRESS_TEXT
+    |WEB_TEXT
+    |PHONE_TEXT
+    |TABLET_TEXT
+    |PREFERENCE_TEXT
+    |QUICK_VIEW_TEXT
+    |DETAIL_VIEW_TEXT
+    |SYSTEMCOMPONENT_TEXT
+    |DESIGNCOMPONENT_TEXT
+    |SPACE_TEXT
+    |UNUSED_TEXT
+    |CUSTOMLAYOUTS_TEXT
+    |ZML_TEXT
+    |SWIPE_TEXT
+    |TAP_TEXT
+    |CONFIRMATION_TEXT
+    |EXECUTION_TEXT
+    |FREQUENCY_TEXT
+    |OR_TEXT
+    |VARIABLES_TEXT
+    |APPROVERS_TEXT
+    |LEVEL_TEXT
+    |FAILURE
+    |APAPPROVE_TEXT
+    |APDENIAL_TEXT
+    |API_EXECUTION_TEXT
+    |SCRIPT
+    |CLOSE
+    |IN
+    |STAGE_TEXT
+    |TRANSITION_TEXT
+    |OWNER_TEXT
+    |DURING_TEXT
+    |TRANSITIONS_TEXT
+    |BRANCHES_TEXT
+    |TRANSLATION_TEXT
+    |CONNECTIONS_TEXT
+    |CONNECTORS_TEXT
+    |CONFIGURATIONS_TEXT
+    |DATASOURCES_TEXT
+    |CONTEXTUAL_MESSAGE_TEXT
+    |CONTEXTUAL_MESSAGE_CONTENTS_TEXT
+    |UDS_TEXT
+    |HANDLERS_TEXT
+    |PRESETS_TEXT
+    | LESSER_THAN_SYMBOL IDENTIFIER GREATER_THAN_SYMBOL {notifyErrorListeners($IDENTIFIER,"Expecting '{0}'",new DelugeRecognitionException());}
+  	|ENCRYPTION
+  	|DECRYPTION
+  	|ALGORITHM
+  	|DATA
+  	|KEY
+  	|MODE
+  	|BITS
+  	|PADDING
+  	|ALGORITHM_TYPES
+  	|MODE_TYPES
+  	|MCP
+  	|NAME
+  	|METHOD
+  	|API_TEXT
+  	|AUTHENTICATION_TEXT
+  	|AUTH_TYPE
+  	|SCOPE_TEXT
+  	|CODES_TEXT
+  	|CODE_TEXT
+  	|ARGUMENT_TEXT
+  	|JSON_TEXT
+  	|FORM_DATA_TEXT
+  	|KEY_VALUE_TEXT
+  	|STANDARD_TEXT
+    |CHATS_TEXT
+    |CHAT_TEXT
+    |INSTRUCTIONS_TEXT
+    |PERSONALIZATION_TEXT
+    |EXTENSIONS_TEXT
+    |GUARDRAILS_TEXT
+	;
+
+memberIdentifier
+    : identifier
+    | IN
+    | IS
+    | NOT_IN
+    | IS_NOT
+    | SORT_BY
+    | RANGE_FROM
+    ;
+
+callOrAccess
+    : nfsFunctionCall
+    | fetchStatement
+    | functionCall
+    | myFetchEndless
+    ;
+
+functionCall : identifier OPEN_PARANTHESIS_SYMBOL (expression (COMMA_SYMBOL  expression)*)? CLOSE_PARANTHESIS_SYMBOL;
+
+nfsFunctionCall : collectiveDatatypes COLON_SYMBOL primitiveDatatypes OPEN_PARANTHESIS_SYMBOL (expression (COMMA_SYMBOL  expression)*)? CLOSE_PARANTHESIS_SYMBOL;
+
+boundaryPhrase
+	: period duration
+	| period expression durations
+	| expression durations AGO
+	| THIS duration
+	;
+
+datatypes
+	: COLLECTION_DATATYPE
+	| MAP_DATATYPE
+	| LIST_DATATYPE
+	| INT_DATATYPE
+	| FLOAT_DATATYPE
+	| STRING_DATATYPE
+	| BOOLEAN_DATATYPE
+	| DATE_DATATYPE
+	| DATETIME_DATATYPE
+	| FILE
+	| CONNECTION
+	| STREAM_DATATYPE
+	;
+
+collectiveDatatypes
+	: MAP_DATATYPE
+	| LIST_DATATYPE
+	;
+
+primitiveDatatypes
+	: INT_DATATYPE
+	| FLOAT_DATATYPE
+	| STRING_DATATYPE
+	| BOOLEAN_DATATYPE
+	| DATE_DATATYPE
+	| DATETIME_DATATYPE
+	;
+
+duration : WEEK|MONTH|YEAR;
+
+durations : DAYS|WEEKS|MONTHS|YEARS;
+
+period : NEXT|LAST;
+
+fetchStatement
+        : fetchData (DOT_SYMBOL functionCall)?
+        | fetchDataSimple DOT_SYMBOL IDENTIFIER OPEN_PARANTHESIS_SYMBOL myFetchEndless? CLOSE_PARANTHESIS_SYMBOL
+        ;
+
+fetchData
+    : fetchDataSimple (DOT_SYMBOL myFetchEndless)?
+    (SORT_BY sortByExpr (COMMA_SYMBOL sortByExpr)*)?
+    (RANGE_FROM expression TO expression)?;
+
+fetchDataSimple : myFetchEndless OPEN_SQUARE_BRACE_SYMBOL expression CLOSE_SQUARE_BRACE_SYMBOL;
+
+sortByExpr :  myFetchEndless (DESC|ASC)?;
+
+booleanExpression : (conditionalState | OPEN_PARANTHESIS_SYMBOL conditionalState CLOSE_PARANTHESIS_SYMBOL);
+
+conditionalState : orState (DOUBLE_AND_SYMBOL orState)* | OPEN_PARANTHESIS_SYMBOL orState (DOUBLE_AND_SYMBOL orState)* CLOSE_PARANTHESIS_SYMBOL;
+
+orState : notState (DOUBLE_OR_SYMBOL notState)* | OPEN_PARANTHESIS_SYMBOL notState (DOUBLE_OR_SYMBOL notState)* CLOSE_PARANTHESIS_SYMBOL;
+
+notState : (NOT_SYMBOL)? relationalState | OPEN_PARANTHESIS_SYMBOL (NOT_SYMBOL)? relationalState CLOSE_PARANTHESIS_SYMBOL;
+
+relationalState : expression (relationalOpr expression)? | OPEN_PARANTHESIS_SYMBOL expression (relationalOpr expression)? CLOSE_PARANTHESIS_SYMBOL | OPEN_PARANTHESIS_SYMBOL conditionalState CLOSE_PARANTHESIS_SYMBOL;
+
+relationalOpr : GREATER_THAN_SYMBOL | GREATER_THAN_EQUALS_SYMBOL | LESSER_THAN_SYMBOL | LESSER_THAN_EQUALS_SYMBOL | EQUALS_SYMBOL | DOUBLE_EQUALS_SYMBOL | NOT_EQUALS_SYMBOL | IS;
+
+varExpr : negVal | (DECIMAL_NUMBER_CONSTANT | WHOLE_NUMBER_CONSTANT) | DOUBLE_QOUTE_CONSTANT | BOOLEAN_CONSTANT | identifier | NULL_CONSTANT;
+
+formPath : identifier (DOT_SYMBOL identifier)?;
+
+criteria : OPEN_SQUARE_BRACE_SYMBOL booleanExpression CLOSE_SQUARE_BRACE_SYMBOL;
+
+formObj : formPath criteria;
+
+formObjOptCrit : formPath (criteria)?;
+
+fetchField : identifier DOT_SYMBOL identifier;
+
+funcParams : identifier identifier;
+
+functionDefinition : identifier identifier OPEN_PARANTHESIS_SYMBOL (funcParams (COMMA_SYMBOL funcParams)*)? CLOSE_PARANTHESIS_SYMBOL;
+
+mapKeyValPair : expression COLON_SYMBOL booleanExpression;
+
+jsonExpr : OPEN_CURLY_BRACE_SYMBOL mapKeyValPair (COMMA_SYMBOL mapKeyValPair)* CLOSE_CURLY_BRACE_SYMBOL;
+
+negVal : (ADDITION_SYMBOL | SUBTRACTION_SYMBOL)? (DECIMAL_NUMBER_CONSTANT | WHOLE_NUMBER_CONSTANT);
+
+simpleFunc : identifier OPEN_PARANTHESIS_SYMBOL (expression (COMMA_SYMBOL expression)*)? CLOSE_PARANTHESIS_SYMBOL;
+
+defineVar : identifier EQUALS_SYMBOL expression;
+
+attachments : expression;
+
+contentType : identifier;
+
+clientTasks : expression;
+
+htmlView : identifier;
+
+htmlViewAttr : expression;
+
+htmlBlock : expression;
