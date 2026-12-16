@@ -74,6 +74,20 @@ error_prone_annotations-2.38.0.jar
 
 To refresh only that folder, run `./gradlew lspDependency`.
 
+## Releases
+
+Pre-built jars are attached to each [GitHub Release](../../releases):
+
+- `delugeLanguageServer-<version>.jar`: the language server (LSP + MCP engine)
+- `delugeExtension-<version>.jar`: the stdio launchers
+- `delugev1javaimpl-<version>.jar`: the Deluge parser
+- `zoho-creator-language-server-<version>.zip`: every jar needed to run, including third-party dependencies (unzip and use the `dependency/` folder as the classpath)
+- `SHA256SUMS`
+
+A release is built by `.github/workflows/release.yml`. To publish one, set `version` in
+`build.gradle.kts`, then push a matching tag, for example `git tag v1.0.0-beta && git push origin v1.0.0-beta`.
+You can also run the workflow manually from the Actions tab. Versions with a suffix such as `-beta` are marked as pre-releases.
+
 ## Run
 
 Both launchers talk over **stdin/stdout** using `Content-Length` framed JSON-RPC messages.
