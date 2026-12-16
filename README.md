@@ -62,7 +62,13 @@ The parser classes are generated from the `.g4` grammars at build time. They are
 ./gradlew build
 ```
 
-The jars and all their runtime dependencies are collected into `build/lsp/dependency/`:
+This produces a single runnable jar with everything bundled:
+
+```
+build/release/zoho-creator-language-server-1.0.0-beta.jar
+```
+
+The module jars and their runtime dependencies are also collected into `build/lsp/dependency/`:
 
 ```
 delugeExtension-1.0.0-beta.jar        org.eclipse.lsp4j-0.23.1.jar
@@ -76,13 +82,8 @@ To refresh only that folder, run `./gradlew lspDependency`.
 
 ## Releases
 
-Pre-built jars are attached to each [GitHub Release](../../releases):
-
-- `delugeLanguageServer-<version>.jar`: the language server (LSP + MCP engine)
-- `delugeExtension-<version>.jar`: the stdio launchers
-- `delugev1javaimpl-<version>.jar`: the Deluge parser
-- `zoho-creator-language-server-<version>.zip`: every jar needed to run, including third-party dependencies (unzip and use the `dependency/` folder as the classpath)
-- `SHA256SUMS`
+Each [GitHub Release](../../releases) has one asset, `zoho-creator-language-server-<version>.jar`. It is a
+single runnable jar that bundles the language server, the Deluge parser and all third-party dependencies.
 
 A release is built by `.github/workflows/release.yml`. To publish one, set `version` in
 `build.gradle.kts`, then push a matching tag, for example `git tag v1.0.0-beta && git push origin v1.0.0-beta`.
@@ -92,18 +93,20 @@ You can also run the workflow manually from the Actions tab. Versions with a suf
 
 Both launchers talk over **stdin/stdout** using `Content-Length` framed JSON-RPC messages.
 
+**LSP + MCP on one stream (default).** The single jar starts the merged launcher:
+
+```sh
+java -jar zoho-creator-language-server-1.0.0-beta.jar
+```
+
+Each incoming message is routed by its method: `tools/*`, `resources/*`, `prompts/*`, `ping` and an MCP
+`initialize` go to the MCP server, and everything else goes to the language server. Both share one
+workspace and symbol table.
+
 **LSP only**
 
 ```sh
-java -cp "build/lsp/dependency/*" com.zoho.deluge.extension.DelugeLanguageStdioLauncher
-```
-
-**LSP + MCP on one stream.** This is the jar's default `Main-Class`. Each incoming message is routed
-by its method: `tools/*`, `resources/*`, `prompts/*`, `ping` and an MCP `initialize` go to the MCP
-server, and everything else goes to the language server. Both share one workspace and symbol table.
-
-```sh
-java -cp "build/lsp/dependency/*" com.zoho.deluge.extension.DelugeLanguageMergedLauncher
+java -cp zoho-creator-language-server-1.0.0-beta.jar com.zoho.deluge.extension.DelugeLanguageStdioLauncher
 ```
 
 Logs are written to stderr, so stdout only carries protocol messages.
