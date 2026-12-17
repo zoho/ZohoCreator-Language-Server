@@ -1,6 +1,6 @@
 # Zoho Creator Language Server
 
-> **Beta (1.0.0-beta).** This project is in beta: features, MCP tool names and outputs may change
+> **Beta (1.0.1-beta).** This project is in beta: features, MCP tool names and outputs may change
 > between releases, and some validations may report false positives. Feedback and issue reports are welcome.
 
 A [Language Server Protocol](https://microsoft.github.io/language-server-protocol/) (LSP) server for
@@ -39,13 +39,13 @@ It is built on [Eclipse LSP4J](https://github.com/eclipse-lsp4j/lsp4j) and an
 ## Project layout
 
 ```
-grammar/      Deluge v1 ANTLR grammars + parser support classes   → delugev1javaimpl-1.0.0-beta.jar
+grammar/      Deluge v1 ANTLR grammars + parser support classes   → delugev1javaimpl-1.0.1-beta.jar
   src/main/antlr/DelugeV1{Lexer,Parser,ExpressionParser,ApplicationParser}.g4
-langserver/   LSP implementation and MCP server                  → delugeLanguageServer-1.0.0-beta.jar
+langserver/   LSP implementation and MCP server                  → delugeLanguageServer-1.0.1-beta.jar
   src/main/java/com/zoho/deluge/langserver/…   validators, providers, symbol table
   src/main/java/com/zoho/deluge/mcp/…          MCP tools
   src/main/resources/                          built-in function metadata, schemas
-extension/    stdio launchers used by editor / AI clients        → delugeExtension-1.0.0-beta.jar
+extension/    stdio launchers used by editor / AI clients        → delugeExtension-1.0.1-beta.jar
 gradle/libs.versions.toml                      dependency versions
 ```
 
@@ -65,15 +65,15 @@ The parser classes are generated from the `.g4` grammars at build time. They are
 This produces a single runnable jar with everything bundled:
 
 ```
-build/release/zoho-creator-language-server-1.0.0-beta.jar
+build/release/zoho-creator-language-server-1.0.1-beta.jar
 ```
 
 The module jars and their runtime dependencies are also collected into `build/lsp/dependency/`:
 
 ```
-delugeExtension-1.0.0-beta.jar        org.eclipse.lsp4j-0.23.1.jar
-delugeLanguageServer-1.0.0-beta.jar   org.eclipse.lsp4j.jsonrpc-0.23.1.jar
-delugev1javaimpl-1.0.0-beta.jar       gson-2.13.1.jar
+delugeExtension-1.0.1-beta.jar        org.eclipse.lsp4j-0.23.1.jar
+delugeLanguageServer-1.0.1-beta.jar   org.eclipse.lsp4j.jsonrpc-0.23.1.jar
+delugev1javaimpl-1.0.1-beta.jar       gson-2.13.1.jar
 antlr4-runtime-4.13.1.jar        json-20260814.jar
 error_prone_annotations-2.38.0.jar
 ```
@@ -86,7 +86,7 @@ Each [GitHub Release](../../releases) has one asset, `zoho-creator-language-serv
 single runnable jar that bundles the language server, the Deluge parser and all third-party dependencies.
 
 A release is built by `.github/workflows/release.yml`. To publish one, set `version` in
-`build.gradle.kts`, then push a matching tag, for example `git tag v1.0.0-beta && git push origin v1.0.0-beta`.
+`build.gradle.kts`, then push a matching tag, for example `git tag v1.0.1-beta && git push origin v1.0.1-beta`.
 You can also run the workflow manually from the Actions tab. Versions with a suffix such as `-beta` are marked as pre-releases.
 
 ## Run
@@ -96,7 +96,7 @@ Both launchers talk over **stdin/stdout** using `Content-Length` framed JSON-RPC
 **LSP + MCP on one stream (default).** The single jar starts the merged launcher:
 
 ```sh
-java -jar zoho-creator-language-server-1.0.0-beta.jar
+java -jar zoho-creator-language-server-1.0.1-beta.jar
 ```
 
 Each incoming message is routed by its method: `tools/*`, `resources/*`, `prompts/*`, `ping` and an MCP
@@ -106,7 +106,7 @@ workspace and symbol table.
 **LSP only**
 
 ```sh
-java -cp zoho-creator-language-server-1.0.0-beta.jar com.zoho.deluge.extension.DelugeLanguageStdioLauncher
+java -cp zoho-creator-language-server-1.0.1-beta.jar com.zoho.deluge.extension.DelugeLanguageStdioLauncher
 ```
 
 Logs are written to stderr, so stdout only carries protocol messages.

@@ -4,7 +4,7 @@ plugins {
 
 allprojects {
     group = "com.zoho.deluge"
-    version = "1.0.0-beta"
+    version = "1.0.1-beta"
 
     repositories {
         mavenCentral()
