@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
 import javax.xml.parsers.SAXParser;
-import javax.xml.parsers.SAXParserFactory;
+import com.zoho.deluge.langserver.util.SecureXml;
 import org.eclipse.lsp4j.Diagnostic;
 import org.eclipse.lsp4j.DiagnosticSeverity;
 import org.eclipse.lsp4j.Position;
@@ -123,10 +123,7 @@ public final class SearchValidation {
 
     public static void validateSearch(String xmlContent, List<Diagnostic> diagnostics) {
         try {
-            SAXParserFactory factory = SAXParserFactory.newInstance();
-            factory.setNamespaceAware(false);
-            factory.setValidating(false);
-            SAXParser saxParser = factory.newSAXParser();
+            SAXParser saxParser = SecureXml.newSaxParser(false);
             SearchHandler handler = new SearchHandler(diagnostics, xmlContent);
             saxParser.parse(new InputSource(new StringReader(xmlContent)), handler);
         } catch (SAXParseException e) {

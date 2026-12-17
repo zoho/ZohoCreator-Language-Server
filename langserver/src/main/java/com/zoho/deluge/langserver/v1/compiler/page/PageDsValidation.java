@@ -31,7 +31,7 @@ import com.zoho.deluge.v1.generator.antlr4.grammar.error.DelugeErrorListener;
 import com.zoho.deluge.v1.generator.antlr4.grammar.error.DelugeSyntaxError;
 import org.antlr.v4.runtime.tree.ParseTree;
 import javax.xml.parsers.SAXParser;
-import javax.xml.parsers.SAXParserFactory;
+import com.zoho.deluge.langserver.util.SecureXml;
 import org.eclipse.lsp4j.Diagnostic;
 import org.eclipse.lsp4j.DiagnosticSeverity;
 import org.eclipse.lsp4j.Position;
@@ -226,8 +226,9 @@ public final class PageDsValidation {
         if (pageDir == null) {
             return;
         }
-        Path scriptFile = pageDir.resolve(CreatorApplicationDirectorySchema.DSCRIPT_SCRIPT_SUBDIR).resolve(fileName);
-        if (Files.exists(scriptFile)) {
+        Path scriptDir = pageDir.resolve(CreatorApplicationDirectorySchema.DSCRIPT_SCRIPT_SUBDIR);
+        Path scriptFile = SecureXml.resolveWithin(scriptDir, fileName);
+        if (scriptFile != null && Files.exists(scriptFile)) {
             return;
         }
         for (int i = script.startLine(); i <= script.endLine(); i++) {
@@ -235,7 +236,7 @@ public final class PageDsValidation {
             if (m.find()) {
                 addDiagnostic(i, m.start(), m.end(),
                         "Referenced on-load script '" + fileName + "' does not exist at '"
-                                + scriptFile.toAbsolutePath() + "'",
+                                + (scriptFile != null ? scriptFile : scriptDir.resolve(fileName)).toAbsolutePath() + "'",
                         DiagnosticsCodeRegistry.PAGE_COMPONENT_NOT_FOUND.code(), diagnostics);
                 return;
             }
@@ -396,10 +397,7 @@ public final class PageDsValidation {
         String parseable = FILE_INCLUDE_PATTERN.matcher(zmlRaw).replaceAll("<file/>");
 
         try {
-            SAXParserFactory factory = SAXParserFactory.newInstance();
-            factory.setNamespaceAware(false);
-            factory.setValidating(false);
-            SAXParser parser = factory.newSAXParser();
+            SAXParser parser = SecureXml.newSaxParser(false);
             String[] zmlLines = zmlRaw.split("\n", -1);
             ZmlHandler handler = new ZmlHandler(zmlFirstLine, diagnostics, appSymbolTable, documentURI, pageLinkName, zmlLines);
             handler.snippetBodies = fileOnlyDspBodies(zmlRaw, pageFile);
@@ -429,8 +427,8 @@ public final class PageDsValidation {
         while (m.find()) {
             Matcher idAttr = BARE_ID_ATTR.matcher(m.group(1));
             String id = idAttr.find() ? idAttr.group(1) : null;
-            Path snippetFile = contentDir.resolve(m.group(2));
-            if (id == null || !Files.isRegularFile(snippetFile)) {
+            Path snippetFile = SecureXml.resolveWithin(contentDir, m.group(2));
+            if (id == null || snippetFile == null || !Files.isRegularFile(snippetFile)) {
                 continue;
             }
             try {
@@ -495,13 +493,13 @@ public final class PageDsValidation {
             Matcher m = FILE_INCLUDE_REF_PATTERN.matcher(zmlLines[i]);
             while (m.find()) {
                 String fileName = m.group(1);
-                Path componentFile = componentDir.resolve(fileName);
-                if (!Files.exists(componentFile)) {
+                Path componentFile = SecureXml.resolveWithin(componentDir, fileName);
+                if (componentFile == null || !Files.exists(componentFile)) {
                     int fileLine = zmlFirstLine + i;
                     int col      = m.start();
                     addDiagnostic(fileLine, col, col + m.group().length(),
                             "Referenced component '" + fileName + "' does not exist at '"
-                                    + componentFile.toAbsolutePath() + "'",
+                                    + (componentFile != null ? componentFile : componentDir.resolve(fileName)).toAbsolutePath() + "'",
                             DiagnosticsCodeRegistry.PAGE_COMPONENT_NOT_FOUND.code(), diagnostics);
                 }
             }

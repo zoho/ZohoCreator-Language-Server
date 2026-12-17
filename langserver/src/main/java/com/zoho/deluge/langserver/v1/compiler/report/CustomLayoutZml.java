@@ -9,7 +9,7 @@ import java.util.logging.Logger;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.SAXParserFactory;
+import com.zoho.deluge.langserver.util.SecureXml;
 import javax.xml.transform.sax.SAXSource;
 import javax.xml.transform.stream.StreamSource;
 import javax.xml.validation.Schema;
@@ -48,12 +48,7 @@ public final class CustomLayoutZml {
             return null;
         }
         try {
-            SAXParserFactory factory = SAXParserFactory.newInstance();
-            factory.setNamespaceAware(true);
-            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-            factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
-            factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
-            XMLReader reader = factory.newSAXParser().getXMLReader();
+            XMLReader reader = SecureXml.newSaxParser(true).getXMLReader();
             s.newValidator().validate(new SAXSource(reader, new InputSource(new StringReader(content))));
             return null;
         } catch (SAXParseException e) {

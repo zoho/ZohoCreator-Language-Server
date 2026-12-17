@@ -1855,32 +1855,45 @@ public class CreatorMCPServer {
         }
     }
 
+    private static boolean isInsideRoot(java.nio.file.Path dir, java.nio.file.Path rootRealPath)
+            throws java.io.IOException {
+        java.nio.file.Path real = dir.toRealPath();
+        return real.startsWith(rootRealPath) && !real.equals(rootRealPath);
+    }
+
     private java.nio.file.Path getAppDirectoryFromUri(String uriStr) {
         try {
             String cleanUri = stripQueryParams(uriStr);
             URI uri = com.zoho.deluge.langserver.document.DocumentStore.parseDocumentUri(cleanUri);
             java.nio.file.Path filePath = java.nio.file.Paths.get(uri);
 
-            java.nio.file.Path current = filePath;
-            while (current != null) {
+            // Only directories inside the initialized workspace may be scanned.
+            String root = fileContentsTracker.getWorkspaceFileScanner().getWorkspaceRootPath();
+            if (root == null || root.isEmpty()) {
+                return null;
+            }
+            java.nio.file.Path rootPath = java.nio.file.Paths.get(root).toAbsolutePath().normalize();
+            java.nio.file.Path rootRealPath = rootPath.toRealPath();
+            java.nio.file.Path file = filePath.toAbsolutePath().normalize();
+            if (!file.startsWith(rootPath) || file.equals(rootPath)) {
+                return null;
+            }
+
+            java.nio.file.Path current = file;
+            while (current != null && current.startsWith(rootPath) && !current.equals(rootPath)) {
                 java.nio.file.Path componentsDir = current.resolve(CreatorApplicationDirectorySchema.COMPONENTS_DIR);
                 if (java.nio.file.Files.isDirectory(componentsDir)
                         && CreatorApplicationDirectorySchema.COMPONENTS_DIR.equals(
                                 componentsDir.toRealPath().getFileName().toString())) {
-                    return current;
+                    return isInsideRoot(current, rootRealPath) ? current : null;
                 }
                 current = current.getParent();
             }
 
-            String root = fileContentsTracker.getWorkspaceFileScanner().getWorkspaceRootPath();
-            if (root != null) {
-                java.nio.file.Path rootPath = java.nio.file.Paths.get(root).toAbsolutePath().normalize();
-                java.nio.file.Path file = filePath.toAbsolutePath().normalize();
-                if (file.startsWith(rootPath) && file.getNameCount() > rootPath.getNameCount() + 1) {
-                    java.nio.file.Path appDir = rootPath.resolve(file.getName(rootPath.getNameCount()));
-                    if (java.nio.file.Files.isDirectory(appDir)) {
-                        return appDir;
-                    }
+            if (file.getNameCount() > rootPath.getNameCount() + 1) {
+                java.nio.file.Path appDir = rootPath.resolve(file.getName(rootPath.getNameCount()));
+                if (java.nio.file.Files.isDirectory(appDir) && isInsideRoot(appDir, rootRealPath)) {
+                    return appDir;
                 }
             }
             return null;
